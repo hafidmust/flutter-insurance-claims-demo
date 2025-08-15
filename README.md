@@ -138,7 +138,27 @@ Test coverage includes:
 
 ## Screenshots
 
-[Note: Screenshots would be added here showing the Claims List Screen and Claim Detail Screen]
+### Android Screenshots
+
+#### Claims List Screen
+![Android Claims List](screenshots/android_list_claims.png)
+
+#### Claim Detail Screen  
+![Android Claim Detail](screenshots/android_detail_claim.png)
+
+#### Search - No Results Found
+![Android Search Not Found](screenshots/android_search_notfound.png)
+
+### iOS Screenshots
+
+#### Claims List Screen
+![iOS Claims List](screenshots/ios_list_claims.png)
+
+#### Claim Detail Screen
+![iOS Claim Detail](screenshots/ios_detail_claim.png)
+
+#### Search - No Results Found
+![iOS Search Not Found](screenshots/ios_search_notfound.png)
 
 ## Technical Decisions
 
