@@ -47,6 +47,32 @@ class ClaimsBloc extends Bloc<ClaimsEvent, ClaimsState> {
         ),
       );
     }
+
+    try {
+      final users = await _claimService.fetchUsers();
+      emit(
+        state.copyWith(
+          status: ClaimsStatus.success,
+          users: users,
+          errorMessage: '',
+        ),
+      );
+    } on ClaimServiceException catch (e) {
+      emit(
+        state.copyWith(
+          status: ClaimsStatus.failure,
+          errorMessage: e.message,
+        ),
+      );
+    } catch (e) {
+      emit(
+        state.copyWith(
+          status: ClaimsStatus.failure,
+          errorMessage: 'An unexpected error occurred',
+        ),
+      );
+    }
+    //gabungin ke model 
   }
 
   Future<void> _onClaimsRefreshRequested(

@@ -129,14 +129,15 @@ class _ClaimsListScreenState extends State<ClaimsListScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 16.0),
             itemBuilder: (context, index) {
               final claim = state.filteredClaims[index];
-              return _buildClaimCard(claim);
+              final userName = state.getClaimantName(claim.claimantId);
+              return _buildClaimCard(claim, userName);
             },
           ),
         );
     }
   }
 
-  Widget _buildClaimCard(Claim claim) {
+  Widget _buildClaimCard(Claim claim, String userName) {
     return Card(
       margin: const EdgeInsets.only(bottom: 8.0),
       child: InkWell(
@@ -153,6 +154,15 @@ class _ClaimsListScreenState extends State<ClaimsListScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              Text(
+                userName,
+                style: const TextStyle(
+                  fontWeight: FontWeight.w500,
+                  fontSize: 14,
+                  color: Colors.blue,
+                ),
+              ),
+              const SizedBox(height: 4),
               Text(
                 claim.title,
                 style: const TextStyle(
